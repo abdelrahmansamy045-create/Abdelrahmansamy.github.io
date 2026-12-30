@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقييم المهارات في مجال الذكاء الاصطناعي</title>
+<meta name="claude:search" content="Interactive AI skills assessment dashboard for the AI Smart Man course. Six tabs compare acquired skills with before and after star ratings. Arabic and English, navy, teal and gold.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--white:#FFFFFF;--grey:#F2F4F5;--teal:#168C8C;--navy:#142D4E;--ink:#202428;--gold:#C6A96B;--line:#DDE2E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--white);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.7;display:flex;flex-direction:column;min-height:100vh}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(14px,4vw,32px)}
+header{background:var(--navy);color:var(--white);border-bottom:4px solid var(--teal);padding:28px 0 24px}
+h1{font-size:clamp(1.35rem,3.6vw,2.1rem);line-height:1.4}
+header p{direction:ltr;text-align:right;font-size:.8rem;letter-spacing:.08em;opacity:.8}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin-block:10px 18px}
+.metric{padding:12px 8px;text-align:center}
+.metric+.metric{border-inline-start:1px solid var(--line)}
+.metric span{display:block;font-size:.85rem}
+.metric small{display:block;direction:ltr;font-size:.72rem;opacity:.7}
+.metric b{font-size:clamp(1.15rem,4vw,1.9rem);color:var(--navy);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.metric.up{background:var(--teal);color:var(--white)}
+.metric.up b{color:var(--white)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:1 0 auto;font:600 .85rem/1.4 inherit;font-family:inherit;direction:ltr;padding:11px 12px;background:var(--grey);color:var(--navy);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:var(--white)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+main{flex:1;padding-block:22px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h2{font-size:clamp(1.25rem,3.5vw,1.7rem);color:var(--navy);line-height:1.4}
+.head p{direction:ltr;text-align:right;color:var(--teal);font-weight:500;font-size:.9rem}
+.ring{flex:none;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--grey) 0)}
+.ring span{width:64px;height:64px;border-radius:50%;background:var(--white);display:grid;place-items:center;font-weight:700;color:var(--navy);direction:ltr}
+table{width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid var(--line)}
+th{background:var(--navy);color:var(--white);font-size:.95rem;font-weight:600;text-align:start;padding:12px clamp(10px,2.5vw,22px)}
+th:first-child{width:58%}
+td{vertical-align:top;padding:clamp(10px,2.5vw,22px);background:var(--grey)}
+td+td{border-inline-start:1px solid var(--line);background:var(--white)}
+ul{list-style:none}
+li{position:relative;padding-inline-start:18px;padding-block:8px}
+li+li{border-top:1px solid var(--line)}
+li::before{content:"";position:absolute;inset-inline-start:0;top:1.15em;width:7px;height:7px;background:var(--teal)}
+.rate{padding:10px 12px;border-inline-start:4px solid #6B7889}
+.rate+.rate{margin-top:14px;border-color:var(--teal);background:#168C8C12}
+.rate span{display:block;font-size:.85rem;font-weight:600;color:#566478}
+.rate b{display:block;font-size:1.6rem;color:#566478;direction:ltr;text-align:right}
+.rate+.rate span,.rate+.rate b{color:var(--teal)}
+.stars{display:inline-block;position:relative;direction:ltr;unicode-bidi:isolate;color:var(--gold);font-size:clamp(1.15rem,4vw,1.6rem);line-height:1.2;white-space:nowrap;font-family:"Segoe UI Symbol",sans-serif}
+.stars i{position:absolute;left:0;top:0;overflow:hidden;font-style:normal}
+.legend{margin-top:18px;font-size:.78rem;display:flex;flex-wrap:wrap;gap:4px 18px}
+.legend .stars{font-size:.9rem;margin-inline-end:5px}
+.legend p{width:100%;opacity:.75}
+footer{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--grey);border-top:3px solid var(--teal);padding:12px 0;text-align:center;font-weight:600;color:var(--navy);font-size:clamp(.8rem,2.2vw,.98rem)}
+[hidden]{display:none}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tabs{display:none}section[hidden]{display:block}section{break-inside:avoid;margin-bottom:28px}body{display:block}footer{position:static}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>تقييم المهارات في مجال الذكاء الاصطناعي</h1>
+<p>AI SMART MAN — SKILLS ASSESSMENT</p>
+</div></header>
+
+<div class="wrap">
+<div class="metrics">
+<div class="metric"><span>قبل الدورة</span><small>Before Course</small><b>3.00 / 5</b></div>
+<div class="metric"><span>بعد الدورة</span><small>After Course</small><b>3.92 / 5</b></div>
+<div class="metric up"><span>التحسن العام</span><small>Overall Improvement</small><b>+0.92</b> <span>نقطة</span></div>
+</div>
+<nav class="tabs" role="tablist" aria-label="المهارات"></nav>
+</div>
+
+<main class="wrap">
+<div id="panels"></div>
+<div class="legend" id="legend"></div>
+</main>
+
+<footer dir="ltr"><div class="wrap">Dr. Abdelrahman Samy - Seventh Group - AI Smart Academy</div></footer>
+
+
+<script>
+const skills=[
+["Branding","الهوية التجارية","Branding & Brand Identity",2,3,["أساسيات بناء الهوية التجارية.","مبادئ الـ Branding.","نصائح وتوجيهات أساسية."]],
+["Image Generation","توليد الصور وتعديلها","Image Generation & Editing",3.5,4.5,["اختصارات وأساليب أكثر كفاءة لتوليد الصور.","إعداد الـ Business Brief.","تحديد الـ Visual Mood.","تقنيات ونصائح إضافية لتوليد الصور."]],
+["Video Generation","توليد الفيديو","Video Generation",3,4,["تقنيات متقدمة في إنشاء الـ Avatars.","استخدام أنماط مختلفة.","إمكانيات إضافية في Google Flow.","إنشاء Character Sheets."]],
+["Prompt Engineering","هندسة الأوامر","Prompt Engineering",4,4.5,["إنشاء المهارات المخصصة (Custom Skills).","إنشاء وكلاء الذكاء الاصطناعي (AI Agents)."]],
+["Voice Generation","توليد الأصوات","Voice Generation",3,4,["توليد أصوات باللهجة المصرية.","أدوات إضافية للمؤثرات الصوتية (SFX).","مواقع جديدة لتنقية وتحسين جودة الصوت."]],
+["Production & Editing","الإنتاج والمونتاج","Production & Editing",2.5,3.5,["التعرف على زوايا الكاميرا وأحجام اللقطات.","فهم كيفية توزيع الذكاء الاصطناعي لجهد التوليد والتفاصيل داخل المشهد.","نصائح إضافية في المونتاج."]]
+];
+const stars=n=>`<span class="stars" role="img" aria-label="${n} من 5">☆☆☆☆☆<i style="width:${n*20}%">★★★★★</i></span>`;
+const rate=(label,n)=>`<div class="rate"><span>${label}</span><b>${n}/5</b>${stars(n)}</div>`;
+const nav=document.querySelector(".tabs"),panels=document.getElementById("panels");
+nav.innerHTML=skills.map((s,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="p${i}">${s[0].replace("&","&amp;")}</button>`).join("");
+panels.innerHTML=skills.map(([,ar,en,before,after,list],i)=>`
+<section role="tabpanel" id="p${i}" aria-labelledby="t${i}">
+<div class="head"><div><h2>${ar}</h2><p>${en}</p></div>
+<div class="ring" style="--p:${after*20}" role="img" aria-label="التقييم بعد الدورة ${after} من 5"><span>${after}/5</span></div></div>
+<table><thead><tr><th scope="col">المهارات المكتسبة</th><th scope="col">تقييم المهارة</th></tr></thead>
+<tbody><tr><td><ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul></td>
+<td>${rate("قبل الدورة",before)}${rate("بعد الدورة",after)}</td></tr></tbody></table>
+</section>`).join("");
+document.getElementById("legend").innerHTML=["ضعيف","متوسط","جيد","جيد جداً","احترافي"].map((t,i)=>`<span>${stars(i+1)} ${t}</span>`).join("")+"<p>التقييمات النصفية تعبّر عن مستوى يقع بين درجتين.</p>";
+const tabs=[...nav.children];
+function select(i){
+  tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);t.tabIndex=k===i?0:-1;document.getElementById("p"+k).hidden=k!==i});
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>select(i);
+  t.onkeydown=e=>{
+    const step={ArrowLeft:1,ArrowRight:-1}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    const n=(i+step+6)%6;select(n);tabs[n].focus();
+  };
+});
+select(0);
+</script>
+</body>
+</html>
